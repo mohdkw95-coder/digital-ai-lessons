@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تحضير درس</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="topbar">
+    <a class="brand" href="index.html">دروس الذكاء الرقمي</a>
+    <div class="nav-links">
+      <a href="index.html">مكتبة الدروس</a>
+      <a href="planner.html" class="btn primary" aria-current="page">+ تحضير درس</a>
+    </div>
+  </nav>
+
+  <main class="container planner">
+    <form id="form" class="form" autocomplete="off">
+      <h1 id="form-title">تحضير درس جديد</h1>
+
+      <fieldset>
+        <legend>معلومات الدرس</legend>
+        <label>عنوان الدرس <input name="title" required></label>
+        <div class="row">
+          <label>الوحدة <input name="unit" list="units"></label>
+          <label>الصف <input name="grade" placeholder="مثال: الصف الثامن"></label>
+          <label>المدة (دقيقة) <input name="duration" type="number" min="5" max="180" value="45"></label>
+        </div>
+        <datalist id="units"></datalist>
+      </fieldset>
+
+      <fieldset>
+        <legend>الأهداف والمفردات</legend>
+        <label>الأهداف التعليمية <small>(كل هدف في سطر)</small><textarea name="objectives" rows="4"></textarea></label>
+        <label>المفردات <small>(كل مفردة في سطر)</small><textarea name="vocabulary" rows="3"></textarea></label>
+        <label>الوسائل والمصادر <small>(كل وسيلة في سطر)</small><textarea name="resources" rows="3"></textarea></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>سير الحصة</legend>
+        <label>التهيئة <textarea name="warmup" rows="2"></textarea></label>
+        <div id="activities" class="repeat"></div>
+        <button type="button" class="btn" id="add-activity">+ إضافة نشاط</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>التقويم <small>(يصير اختبار تفاعلي في صفحة الدرس)</small></legend>
+        <div id="questions" class="repeat"></div>
+        <button type="button" class="btn" id="add-question">+ إضافة سؤال</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>التمايز والواجب</legend>
+        <label>دعم الطلاب المحتاجين <textarea name="support" rows="2"></textarea></label>
+        <label>إثراء المتميزين <textarea name="enrichment" rows="2"></textarea></label>
+        <label>الواجب <textarea name="homework" rows="2"></textarea></label>
+      </fieldset>
+
+      <div class="form-actions">
+        <button type="submit" class="btn primary">حفظ الدرس</button>
+        <button type="button" class="btn" id="export">تصدير كل دروسي (JSON)</button>
+        <label class="btn file-btn">استيراد دروس<input type="file" id="import" accept="application/json" hidden></label>
+        <p id="status" class="status" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <aside class="preview" aria-label="معاينة">
+      <p class="eyebrow">معاينة مباشرة</p>
+      <article class="plan" id="preview"></article>
+    </aside>
+  </main>
+
+  <template id="activity-tpl">
+    <div class="repeat-item">
+      <div class="row">
+        <label>اسم النشاط <input data-field="title"></label>
+        <label class="narrow">الوقت (د) <input data-field="minutes" type="number" min="0" value="10"></label>
+      </div>
+      <label>الوصف <textarea data-field="description" rows="2"></textarea></label>
+      <button type="button" class="btn small danger" data-remove>حذف النشاط</button>
+    </div>
+  </template>
+
+  <template id="question-tpl">
+    <div class="repeat-item">
+      <label>السؤال <input data-field="question"></label>
+      <div class="options-edit">
+        <label><input type="radio" data-answer value="0"> <input data-option placeholder="الخيار 1"></label>
+        <label><input type="radio" data-answer value="1"> <input data-option placeholder="الخيار 2"></label>
+        <label><input type="radio" data-answer value="2"> <input data-option placeholder="الخيار 3"></label>
+        <label><input type="radio" data-answer value="3"> <input data-option placeholder="الخيار 4"></label>
+      </div>
+      <small class="muted">اختر الدائرة جنب الإجابة الصحيحة.</small>
+      <button type="button" class="btn small danger" data-remove>حذف السؤال</button>
+    </div>
+  </template>
+
+  <script src="js/data/lessons.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/planner.js"></script>
+</body>
+</html>
