@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: math-excel-template
+expected_outcome: |
+  A filled copy of the Excel template (.xlsx) for lesson 3-2 جمع الكسور المتشابهة from book page 21-22, with correct fractions copied from the book, styles kept, and signatures/date blank.
+context:
+  scaffold_script: place-files.sh

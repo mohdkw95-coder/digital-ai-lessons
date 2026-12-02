@@ -1,0 +1,19 @@
+{
+  "name": "teacher-tools",
+  "owner": {
+    "name": "mohdkw95-coder",
+    "url": "https://github.com/mohdkw95-coder"
+  },
+  "metadata": {
+    "description": "أدوات للمعلمين في Claude: تحضير الدروس من الكتاب والقالب.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "lesson-prep",
+      "source": "./",
+      "description": "تحضير الدروس لأي مادة من كتاب المادة وقالب التحضير، والنتيجة القالب نفسه معبّى.",
+      "version": "1.0.0"
+    }
+  ]
+}

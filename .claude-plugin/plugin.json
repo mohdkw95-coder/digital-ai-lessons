@@ -1,0 +1,13 @@
+{
+  "name": "lesson-prep",
+  "version": "1.0.0",
+  "description": "تحضير الدروس لأي مادة من كتاب المادة وقالب التحضير (Word أو Excel أو PDF أو صورة)، والنتيجة القالب نفسه معبّى. Lesson plans for any subject from the teacher's textbook and template.",
+  "author": {
+    "name": "mohdkw95-coder",
+    "url": "https://github.com/mohdkw95-coder"
+  },
+  "repository": "https://github.com/mohdkw95-coder/digital-ai-lessons",
+  "license": "MIT",
+  "keywords": ["teaching", "lesson-plan", "arabic", "kuwait", "تحضير", "education"],
+  "skills": "./skills/"
+}

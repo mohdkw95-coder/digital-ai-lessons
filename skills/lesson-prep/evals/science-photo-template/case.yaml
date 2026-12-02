@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: science-photo-template
+expected_outcome: |
+  A Word document recreating the photographed template's structure (topic/grade/duration/date grid, three-column outcomes/activities/assessment table, support/enrichment, notes line) filled for the lesson ترشيد استهلاك المياه from book page 14, explaining why the output is Word.
+context:
+  scaffold_script: place-files.sh
